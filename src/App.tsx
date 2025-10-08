@@ -1,23 +1,73 @@
-import { useState } from 'react'
+import { createBrowserRouter, RouterProvider, Link, Outlet } from 'react-router-dom';
+
 import './index.css'
-import { ProductList } from './components/ProductList'
+
+import { HomePage } from './pages/HomePage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+
+function Layout(){
+  return(
+    <>
+      <header>
+        <nav>
+          <ul className='flex list-none gap-4 justify-end h-10vh'>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to = "/cart">Carrito</Link>
+          </li>
+          <li>
+            <Link to = "/check">Checkout</Link>
+          </li>
+          </ul>
+        </nav>
+      </header>
+       <main className='w-full h-[100vh] flex justify-center items-center'>
+        <Outlet />        
+      </main>
+    
+    </>
+  );
+}
+
+
 
 
 function App() {
-  const [count, setCount] = useState(0)
 
-  return (
-    <>
-      
-      <main className='w-full h-[100vh] flex justify-center items-center'>
-        <div>
-          <h1 className='text-5xl'>Min Commerce</h1>
-          <h2 className='text-3xl'>Productos</h2>
-            <ProductList/>
-        </div>
-      </main>
-    </>
-  )
+  const router = createBrowserRouter([  
+    
+    {
+      path: "/",
+      element: <Layout />,
+      children: [
+
+              {
+      index : true,
+      element: <HomePage />
+                },
+
+                {
+      path: "/cart",
+      element: <CartPage />,
+                },
+
+                {
+      path: "/Check",
+      element: <CheckoutPage />,
+                },
+                ]
+    },
+    
+
+
+  ]);
+
+
+  return <RouterProvider router={router} />        
+    
 }
 
 export default App
