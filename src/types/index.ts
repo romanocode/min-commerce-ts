@@ -5,5 +5,12 @@ export interface Product {
   price: number;
   imageUrl: string;
   category: string;
-  onSale?: boolean;
+  onSale?: boolean; // opcional
+  salePrice?: number; // opcional
+}
+
+export interface CartItem{
+  //id: number;
+  product: Product;
+  quantity: number;
 }

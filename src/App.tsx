@@ -6,6 +6,8 @@ import { HomePage } from './pages/HomePage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 
+import { CartProvider } from './contexts/CartContext';
+
 function Layout(){
   return(
     <>
@@ -66,7 +68,7 @@ function App() {
   ]);
 
 
-  return <RouterProvider router={router} />        
+  return <CartProvider><RouterProvider router={router} /> </CartProvider> 
     
 }
 
